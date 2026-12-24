@@ -57,7 +57,7 @@ const HeroSection = () => {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-900 to-purple-500">
               Baghdad Ziyarat
             </span>{" "}
-            Services from Hyderabad & Telangana
+            Services 
           </motion.h1>
 
           {/* Paragraph */}
