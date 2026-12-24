@@ -12,7 +12,6 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  Building,
   Navigation
 } from "lucide-react";
 import Header from "../components/Header";
@@ -45,7 +44,6 @@ const contactCards = [
     subtitle: "Send queries anytime",
     details: ["alifrahtravels@gmail.com"],
     actionText: "Send Email",
-    actionLink: "mailto:alifrahtravels@gmail.com",
     color: "from-blue-600 to-cyan-600",
     badge: "Official Mail"
   },
@@ -55,7 +53,7 @@ const contactCards = [
     subtitle: "Visit our Hyderabad office",
     details: ["Mon - Sat: 9:00 AM - 8:00 PM", "Sunday: 10:00 AM - 5:00 PM"],
     actionText: "Get Directions",
-    actionLink: "https://www.google.com/maps/place/AL+IFRAAH+TOURS+%26+HAJJ+UMRAH+TRAVELS/@17.472783,78.486299,17z",
+    actionLink: "https://www.google.com/maps/dir/?api=1&destination=AL+IFRAAH+TOURS+%26+HAJJ+UMRAH+TRAVELS,+Hashmathpet,+Old+Bowenpally,+Secunderabad,+Hyderabad+500009",
     color: "from-amber-600 to-yellow-600",
     badge: "Walk-in Welcome"
   },
@@ -78,11 +76,9 @@ const ContactPage = () => {
     service: "umrah",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
-
+  const [submitted] = useState(false);
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
 
     // Format WhatsApp message for auto-redirect inquiry option
     const waText = encodeURIComponent(
@@ -94,12 +90,9 @@ const ContactPage = () => {
       `*Message:* ${formData.message}`
     );
 
-    // Open WhatsApp in new tab after submit
-    setTimeout(() => {
-      window.open(`https://wa.me/919908519221?text=${waText}`, "_blank");
-    }, 800);
+    // Open WhatsApp directly on submit
+    window.open(`https://wa.me/919908519221?text=${waText}`, "_blank");
 
-    setTimeout(() => setSubmitted(false), 5000);
     setFormData({ name: "", phone: "", email: "", service: "umrah", message: "" });
   };
 
@@ -174,7 +167,7 @@ const ContactPage = () => {
                   </div>
                 </div>
 
-                {card.actionLink && (
+                {card.actionLink ? (
                   <a
                     href={card.actionLink}
                     target="_blank"
@@ -184,6 +177,14 @@ const ContactPage = () => {
                     {card.actionText}
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </a>
+                ) : (
+                  <button
+                    className="w-full py-2.5 rounded-xl bg-purple-50 text-purple-700 font-semibold text-sm flex items-center justify-center gap-2"
+                    disabled
+                  >
+                    {card.actionText}
+                    <ArrowRight className="w-4 h-4 text-purple-600" />
+                  </button>
                 )}
               </motion.div>
             );
@@ -217,22 +218,25 @@ const ContactPage = () => {
 
               {/* ADDRESS CARD */}
               <div className="p-6 rounded-3xl bg-gradient-to-br from-purple-50 via-white to-amber-50/40 border border-purple-100 shadow-md space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-purple-700 text-yellow-400 flex items-center justify-center flex-shrink-0 shadow-md">
-                    <MapPin className="w-6 h-6" />
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="flex flex-col items-start gap-3 border-r sm:border-r-0 border-b-0 sm:border-b sm:border-purple-100 pr-6 sm:pr-0 pb-4 sm:pb-0">
+                    <MapPin className="w-6 h-6 text-purple-700 mb-1" />
+                    <h5 className="font-bold text-gray-900 text-sm">Hyderabad Office</h5>
+                    <p className="text-gray-600 text-xs leading-relaxed">
+                      9-2-75/3, near Star Hotel, Hashmathpet, Old Bowenpally, Secunderabad, Hyderabad 500009
+                    </p>
                   </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900 text-lg">Registered Office Address</h4>
-                    <p className="text-gray-600 text-sm mt-1 leading-relaxed">
-                      9-2-75/3, near Star Hotel, Hashmathpet, Old Bowenpally, Secunderabad, Hyderabad, Telangana 500009
+                  <div className="flex flex-col items-start gap-3">
+                    <MapPin className="w-6 h-6 text-purple-700 mb-1" />
+                    <h5 className="font-bold text-gray-900 text-sm">Peddapalli Branch</h5>
+                    <p className="text-gray-600 text-xs leading-relaxed">
+                      Near Jama Masjid Main Road Peddapalli
                     </p>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-purple-100 flex items-center justify-between text-xs text-purple-800 font-semibold">
-                  <span className="flex items-center gap-1.5">
-                    <Building className="w-4 h-4 text-purple-600" /> Landmark: Near Star Hotel
-                  </span>
+                  <span className="text-purple-800 font-semibold">Landmark: Near Star Hotel</span>
                   <a
                     href="https://maps.google.com/?q=Hashmathpet+Old+Bowenpally+Secunderabad+Hyderabad"
                     target="_blank"
@@ -253,7 +257,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <span className="text-xs text-yellow-400 font-semibold uppercase tracking-wider">Guided By</span>
-                    <h5 className="font-bold text-lg text-white">Moulana Hafiz Abdul Muqeet Raza Quadri</h5>
+                    <h5 className="font-bold text-lg text-white">Hazrat Moulana Hafiz Abdul Muqeet Raza Quadri</h5>
                   </div>
                 </div>
                 <p className="text-xs text-gray-300 leading-relaxed">
@@ -429,7 +433,7 @@ const ContactPage = () => {
           <div className="rounded-3xl overflow-hidden shadow-2xl border border-gray-200 h-[450px] relative bg-gray-200">
             <iframe
               title="AL-IFRAAH TOURS & HAJJ UMRAH TRAVELS Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.7268517503458!2d78.48629897579995!3d17.472782983429028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9b4bec66c409%3A0x7dd79b1403977eef!2sAL%20IFRAAH%20TOURS%20%26%20HAJJ%20UMRAH%20TRAVELS!5e0!3m2!1sen!2sin!4v1785060636632!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.7268517503594!2d78.48629897580008!3d17.472782983428374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9b4bec66c409%3A0x7dd79b1403977eef!2sAL%20IFRAAH%20TOURS%20%26%20HAJJ%20UMRAH%20TRAVELS!5e0!3m2!1sen!2sin!4v1798153513933!5m2!1sen!2sin"
               width="100%"
               height="100%"
               style={{ border: 0 }}

@@ -91,9 +91,9 @@ const BaghdadZiyaratPage = () => {
             transition={{ duration: 0.8 }}
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-white"
           >
-            Baghdad Ziyarat Packages from{" "}
+            Our Baghdad Ziyarat {" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-yellow-700">
-              Hyderabad & Telangana
+              Packages
             </span>
           </motion.h1>
 

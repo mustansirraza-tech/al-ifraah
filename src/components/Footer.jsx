@@ -109,12 +109,18 @@ const Footer = () => {
                   <MapPin className="w-5 h-5 text-yellow-400" />
                 </div>
 
-                <p className="text-gray-300 leading-7">
-                  9-2-75/3, near Star Hotel,
-                  Hashmathpet, Old Bowenpally,
-                  Secunderabad, Hyderabad,
-                  Telangana 500009
-                </p>
+                <div className="text-gray-300 leading-7">
+                  <p className="font-semibold">Hyderabad Office</p>
+                  <p>
+                    9-2-75/3, near Star Hotel,
+                    Hashmathpet, Old Bowenpally,
+                    Secunderabad, Hyderabad 500009
+                  </p>
+                  <p className="mt-2 font-semibold">Peddapalli Branch</p>
+                  <p>
+                    Near Jama Masjid Main Road Peddapalli
+                  </p>
+                </div>
               </div>
 
               {/* Phone */}
@@ -165,7 +171,7 @@ const Footer = () => {
           <p className="text-lg text-gray-300">
             Prop.{" "}
             <span className="text-yellow-400 font-semibold">
-              Moulana Hafiz Abdul Muqeet Raza Quadri
+              Hazrat Moulana Hafiz Abdul Muqeet Raza Quadri
             </span>
           </p>
 
